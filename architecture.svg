@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#FF9900"/>
+    </marker>
+    <style>
+      .navy  { fill: #232F3E; }
+      .edge  { fill: #2E3D4F; stroke: #FF9900; stroke-width: 2; }
+      .box   { fill: #232F3E; stroke: #FF9900; stroke-width: 2; }
+      .title { fill: #FFFFFF; font-size: 15px; font-weight: 700; }
+      .sub   { fill: #FF9900; font-size: 11px; }
+      .note  { fill: #C9D2DD; font-size: 10px; }
+      .lbl   { fill: #FF9900; font-size: 10px; font-weight: 600; }
+      .line  { stroke: #FF9900; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="700" height="450" fill="#161E2B"/>
+  <text x="350" y="34" text-anchor="middle" class="title" font-size="18">S3 + CloudFront Static Website (Private Origin via OAC)</text>
+
+  <!-- User / Browser -->
+  <rect x="40" y="170" width="130" height="80" rx="10" class="box"/>
+  <text x="105" y="205" text-anchor="middle" class="title">User</text>
+  <text x="105" y="225" text-anchor="middle" class="sub">Web Browser</text>
+
+  <!-- CloudFront edge -->
+  <rect x="270" y="150" width="160" height="120" rx="10" class="edge"/>
+  <text x="350" y="182" text-anchor="middle" class="title">CloudFront</text>
+  <text x="350" y="201" text-anchor="middle" class="sub">Global Edge CDN</text>
+  <text x="350" y="226" text-anchor="middle" class="note">Origin Access Control</text>
+  <text x="350" y="241" text-anchor="middle" class="note">(SigV4, always)</text>
+  <text x="350" y="258" text-anchor="middle" class="note">default_root: index.html</text>
+
+  <!-- S3 bucket -->
+  <rect x="530" y="150" width="140" height="120" rx="10" class="box"/>
+  <text x="600" y="182" text-anchor="middle" class="title">Amazon S3</text>
+  <text x="600" y="201" text-anchor="middle" class="sub">Private Bucket</text>
+  <text x="600" y="226" text-anchor="middle" class="note">Block ALL public</text>
+  <text x="600" y="240" text-anchor="middle" class="note">access = true</text>
+  <text x="600" y="258" text-anchor="middle" class="note">index.html / error.html</text>
+
+  <!-- Bucket policy note -->
+  <rect x="500" y="310" width="200" height="74" rx="8" fill="#232F3E" stroke="#FF9900" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="600" y="332" text-anchor="middle" class="sub">Bucket Policy</text>
+  <text x="600" y="350" text-anchor="middle" class="note">Allow cloudfront.amazonaws.com</text>
+  <text x="600" y="366" text-anchor="middle" class="note">Condition: AWS:SourceArn</text>
+  <text x="600" y="380" text-anchor="middle" class="note">= distribution ARN</text>
+
+  <!-- Custom error page note -->
+  <rect x="270" y="320" width="160" height="64" rx="8" fill="#232F3E" stroke="#FF9900" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="350" y="342" text-anchor="middle" class="sub">Custom Error Response</text>
+  <text x="350" y="360" text-anchor="middle" class="note">403 / 404  →  /error.html</text>
+  <text x="350" y="376" text-anchor="middle" class="note">response code 404</text>
+
+  <!-- Arrows: User <-> CloudFront -->
+  <line x1="170" y1="200" x2="262" y2="200" class="line" marker-end="url(#arrow)"/>
+  <text x="216" y="190" text-anchor="middle" class="lbl">HTTPS</text>
+  <line x1="262" y1="222" x2="172" y2="222" class="line" marker-end="url(#arrow)"/>
+  <text x="216" y="240" text-anchor="middle" class="note">redirect-to-https</text>
+
+  <!-- Arrows: CloudFront <-> S3 -->
+  <line x1="430" y1="200" x2="522" y2="200" class="line" marker-end="url(#arrow)"/>
+  <text x="476" y="190" text-anchor="middle" class="lbl">Signed</text>
+  <line x1="522" y1="222" x2="432" y2="222" class="line" marker-end="url(#arrow)"/>
+  <text x="476" y="240" text-anchor="middle" class="note">s3:GetObject</text>
+
+  <!-- Connector lines to notes -->
+  <line x1="600" y1="270" x2="600" y2="310" stroke="#FF9900" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="350" y1="270" x2="350" y2="320" stroke="#FF9900" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <text x="350" y="424" text-anchor="middle" class="note" font-size="11">Terraform-provisioned • AWS Provider ~&gt; 5.0 • Author: Vivek Pandey</text>
+</svg>
